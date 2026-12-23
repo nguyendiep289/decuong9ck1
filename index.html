@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ôn tập KHTN 9 - Hóa Chủ đề 8, 9</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#eef2f7;color:#1f2937;line-height:1.6;padding:16px;
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none}
+.wrap{max-width:900px;margin:0 auto;transition:filter .25s}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-radius:16px;padding:22px;text-align:center;box-shadow:0 8px 24px rgba(37,99,235,.25)}
+header .date{font-size:.95rem;font-weight:600;opacity:.92;margin-bottom:6px}
+header h1{font-size:1.35rem;margin-bottom:4px;letter-spacing:.3px}
+.card{background:#fff;border-radius:14px;padding:16px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.info{display:flex;gap:12px;flex-wrap:wrap}
+.info .field{flex:1;min-width:200px}
+label.lbl{font-weight:700;font-size:.9rem;display:block;margin-bottom:5px;color:#334155}
+input[type=text]{width:100%;padding:12px 13px;border:2px solid #dbe3ee;border-radius:10px;font-size:16px;outline:none;transition:.2s;font-family:inherit;-webkit-appearance:none}
+input[type=text]:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.status-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;background:#f8fafc;border:1.5px solid #e6ebf3;border-radius:12px;padding:12px 14px;margin-top:14px}
+.status-bar .item{font-weight:700;font-size:.92rem;color:#1e293b;display:flex;align-items:center;gap:6px}
+.status-bar .item .val{color:#dc2626;font-weight:900;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.status-bar .item .val.ok{color:#16a34a}
+.status-bar .item .val.warn{color:#f59e0b}
+.status-bar .item .val.danger{color:#dc2626;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.part-title{background:#f1f5ff;border-left:5px solid #2563eb;padding:11px 15px;border-radius:8px;font-weight:800;color:#1e40af;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:.95rem}
+.part-title .pt{font-size:.8rem;font-weight:700;color:#64748b}
+.q{padding:14px;border:1.5px solid #e6ebf3;border-radius:12px;margin-bottom:12px;background:#fcfdff}
+.qtext{font-weight:600;margin-bottom:10px;font-size:1rem}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:620px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:9px;padding:12px 13px;border:1.5px solid #dbe3ee;border-radius:10px;cursor:pointer;transition:.15s;background:#fff;font-size:.98rem;min-height:48px}
+.opt:active{background:#f0f5ff;border-color:#93b4f5}
+.opt input{accent-color:#2563eb;width:20px;height:20px;cursor:pointer;flex-shrink:0}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fill input{max-width:100%;font-size:1.1rem;font-weight:600;text-align:center;letter-spacing:.5px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{flex:1;min-width:150px;padding:16px;border:none;border-radius:12px;font-size:1rem;font-weight:800;cursor:pointer;transition:.2s;font-family:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#btnSubmit{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.3)}
+#btnSend{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.3)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#result{display:none;text-align:center;margin-top:16px}
+#result.show{display:block}
+.score-big{font-size:2.8rem;font-weight:900;color:#2563eb;line-height:1.2}
+.score-detail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.score-detail div{background:#f1f5f9;padding:9px 16px;border-radius:10px;font-weight:700;font-size:.9rem}
+.time-info{margin-top:14px;font-weight:700;color:#dc2626;font-size:1rem}
+.foot{text-align:center;color:#475569;font-size:.82rem;margin:22px 0 10px;font-weight:600;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(200%);background:#0f172a;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;transition:.35s;z-index:99;max-width:90%;text-align:center;font-size:.92rem}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.warn{background:#dc2626}
+.notice{background:#fff7ed;border-left:5px solid #f59e0b;color:#92400e;padding:11px 15px;border-radius:8px;font-size:.88rem;font-weight:600;margin-top:14px;line-height:1.55}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px;font-size:.95em;position:relative;top:-1px}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 3px}
+.frac .den{padding:0 3px}
+.mixed{display:inline-flex;align-items:center;vertical-align:middle;margin:0 3px}
+.mixed .whole{font-size:1.1em;font-weight:700;margin-right:3px}
+.mixed .frac{font-size:.85em}
+.pow{display:inline-block;font-size:.75em;vertical-align:super;line-height:0;font-weight:700;margin-left:1px}
+.sub{font-size:.72em;vertical-align:sub;line-height:0;font-weight:inherit}
+.fill input{font-size:1.25rem;font-weight:700;text-align:center;letter-spacing:.5px;
+  background:#fff;border:2px solid #cbd5e1;color:#0f172a}
+.fill input:focus{border-color:#2563eb;box-shadow:0 0 0 4px rgba(37,99,235,.15)}
+.chem-preview{margin-top:8px;font-size:1.15rem;font-weight:700;color:#1e40af;text-align:center;
+  min-height:1.6em;background:#eff6ff;border:1.5px dashed #93c5fd;border-radius:10px;padding:8px;
+  font-family:'Cambria Math','Times New Roman',serif}
+.chem-preview.empty{color:#94a3b8;font-weight:600;font-style:italic;font-size:.95rem}
+.chem-preview .err{color:#dc2626}
+.keypad{margin-top:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:12px;padding:10px}
+.keypad .kp-title{font-size:.82rem;font-weight:800;color:#475569;margin-bottom:8px;text-transform:uppercase;letter-spacing:.4px}
+.kp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:6px}
+.kp-row.kp-row-4{grid-template-columns:repeat(6,1fr)}
+@media(max-width:520px){.kp-row{grid-template-columns:repeat(5,1fr)}}
+.kp-btn{padding:10px 4px;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;
+  font-size:.95rem;font-weight:800;color:#1e293b;cursor:pointer;transition:.12s;
+  font-family:'Cambria Math','Times New Roman',serif;touch-action:manipulation;min-height:42px}
+.kp-btn:active{background:#dbeafe;border-color:#2563eb;transform:scale(.95)}
+.kp-btn.sub-btn{color:#1d4ed8;background:#eff6ff;border-color:#93c5fd}
+.kp-btn.action-btn{color:#fff;background:linear-gradient(135deg,#64748b,#475569);border:none}
+.kp-btn.action-btn:active{background:#334155}
+.kp-btn.del-btn{color:#fff;background:linear-gradient(135deg,#ef4444,#dc2626);border:none}
+.kp-hint{font-size:.78rem;color:#64748b;font-weight:600;margin-top:6px;line-height:1.5}
+.kp-hint b{color:#1d4ed8}
+.blur-overlay{position:fixed;inset:0;background:rgba(15,23,42,.96);color:#fff;display:none;align-items:center;justify-content:center;z-index:9998;font-size:1.2rem;font-weight:800;text-align:center;padding:24px;line-height:1.6;flex-direction:column}
+.blur-overlay.show{display:flex}
+.blur-overlay .big{font-size:3rem;margin-bottom:16px}
+.blur-overlay .sub{font-size:.78em;opacity:.85;margin-top:14px;font-weight:600}
+body.blurred .wrap{filter:blur(20px);pointer-events:none}
+.warn-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.warn-modal.show{display:flex}
+.warn-box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:24px;text-align:center;border-top:6px solid #dc2626;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.warn-box h2{color:#dc2626;font-size:1.2rem;margin-bottom:10px}
+.warn-box p{color:#334155;margin-bottom:10px;font-size:.95rem;line-height:1.55}
+.warn-box .count{display:inline-block;background:#fef3c7;color:#92400e;font-weight:900;padding:6px 14px;border-radius:20px;margin:8px 0;font-size:1rem}
+.warn-box button{margin-top:14px;background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;padding:14px;border-radius:10px;width:100%;font-weight:800;border:none;cursor:pointer;font-size:1rem}
+.start-overlay{position:fixed;inset:0;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;z-index:10000;padding:20px;text-align:center}
+.start-overlay .box{max-width:480px;width:100%}
+.start-overlay h1{font-size:1.3rem;margin-bottom:16px}
+.start-overlay ul{text-align:left;background:rgba(255,255,255,.08);padding:16px 20px;border-radius:12px;font-size:.92rem;line-height:1.8;margin-bottom:18px}
+.start-overlay li{margin-bottom:4px}
+.start-overlay button{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;padding:16px 24px;border:none;border-radius:12px;font-weight:800;font-size:1.05rem;cursor:pointer;width:100%}
+.start-overlay.hide{display:none}
+.review-section{margin-top:22px;text-align:left}
+.review-section h2{font-size:1.1rem;color:#1e40af;background:#eff6ff;border-left:5px solid #2563eb;padding:10px 14px;border-radius:8px;margin-bottom:14px}
+.review-item{padding:12px 14px;border:1.5px solid #e6ebf3;border-radius:12px;margin-bottom:10px;background:#fcfdff;font-size:.93rem;line-height:1.55}
+.review-item.correct{border-color:#86efac;background:#f0fdf4}
+.review-item.wrong{border-color:#fca5a5;background:#fef2f2}
+.review-q{font-weight:700;margin-bottom:6px;color:#1e293b}
+.review-line{margin-top:4px}
+.review-line .you{font-weight:700}
+.review-line .ok{color:#16a34a;font-weight:800}
+.review-line .no{color:#dc2626;font-weight:800}
+.review-badge{display:inline-block;font-size:.78rem;font-weight:900;padding:3px 10px;border-radius:20px;margin-left:6px}
+.review-badge.ok{background:#dcfce7;color:#166534}
+.review-badge.no{background:#fee2e2;color:#991b1b}
+.review-ans{background:#f1f5f9;padding:6px 10px;border-radius:8px;margin-top:6px;display:inline-block;font-weight:700}
+.review-sub{font-size:.82rem;color:#64748b;margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="start-overlay" id="startOverlay">
+  <div class="box">
+    <h1>📘 ÔN TẬP KHTN 9 - HÓA CHỦ ĐỀ 8, 9</h1>
+    <ul>
+      <li>⏱️ Bài làm <b>một lần duy nhất, Lấy vở kiểm tra để ghi lại bài làm</b></li>
+      <li>🕐 Thời gian làm bài: <b>45 phút</b> (hết giờ tự động nộp)</li>
+      <li>🚫 <b>Không</b> được rời khỏi màn hình làm bài</li>
+      <li>👁️ Hệ thống <b>ghi nhận mọi lần chuyển app/tab</b></li>
+      <li>⚠️ Rời màn hình <b>3 lần</b> → <b>tự động nộp bài</b></li>
+      <li>⏳ Rời màn hình quá <b>30 giây</b> → <b>tự động nộp bài</b></li>
+      <li>📵 Chuyển sang app khác để tra Google/ChatGPT đều bị phát hiện</li>
+      <li>⌨️ Phần III có <b>bàn phím công thức hóa học</b> – bấm nút để chèn chỉ số dưới</li>
+      <li>✅ Sau khi nộp bài, <b>đáp án chi tiết</b> sẽ được hiển thị để kiểm tra</li>
+    </ul>
+    <button id="btnStart">✅ TÔI ĐÃ HIỂU – BẮT ĐẦU LÀM BÀI</button>
+  </div>
+</div>
+
+<div class="wrap" id="mainWrap">
+
+  <header>
+    <div class="date">📅 Ôn tập KHTN 9 - Hóa Chủ đề 8, 9</div>
+    <h1>📘 ÔN TẬP KHTN 9 - HÓA CHỦ ĐỀ 8, 9</h1>
+  </header>
+
+  <div class="card info">
+    <div class="field">
+      <label class="lbl">Họ và tên học sinh</label>
+      <input type="text" id="sName" placeholder="Nhập họ và tên..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="lbl">Lớp</label>
+      <input type="text" id="sClass" placeholder="Ví dụ: 9A" autocomplete="off">
+    </div>
+    <div class="notice">⚠️ <b>Bắt buộc:</b> Không được thoát khỏi màn hình này. Hệ thống đang giám sát.</div>
+  </div>
+
+  <div class="status-bar">
+    <div class="item">⏳ Thời gian còn lại: <span class="val" id="timerInfo">45:00</span></div>
+    <div class="item">👁️ Rời màn hình: <span class="val ok" id="violationInfo">0 / 3</span></div>
+  </div>
+
+  <div class="card" id="part1">
+    <div class="part-title">
+      <span>PHẦN I. CHỌN ĐÁP ÁN ĐÚNG (12 câu)</span>
+      <span class="pt">3,0 điểm – 0,25đ/câu</span>
+    </div>
+    <div id="p1box"></div>
+  </div>
+
+  <div class="card" id="part2">
+    <div class="part-title">
+      <span>PHẦN II. CHỌN ĐÚNG – SAI (8 câu)</span>
+      <span class="pt">4,0 điểm – 0,5đ/câu</span>
+    </div>
+    <div id="p2box"></div>
+  </div>
+
+  <div class="card" id="part3">
+    <div class="part-title">
+      <span>PHẦN III. ĐIỀN ĐÁP ÁN VÀO Ô TRỐNG (6 câu)</span>
+      <span class="pt">3,0 điểm – 0,5đ/câu</span>
+    </div>
+    <div class="notice" style="background:#eff6ff;border-left-color:#2563eb;color:#1e40af;margin-bottom:14px">
+      💡 <b>Hướng dẫn nhập công thức hóa học:</b> Bấm vào ô nhập → dùng <b>bàn phím công thức</b> bên dưới để chèn chỉ số dưới (₂, ₃, ₄...) và ký hiệu. Ví dụ: gõ <b>C</b> rồi bấm <b>H</b> rồi bấm <b>₄</b> sẽ được <b>CH₄</b>. Hệ thống chấp nhận cả cách gõ số thường (CH4).
+    </div>
+    <div id="p3box"></div>
+  </div>
+
+  <div class="btns">
+    <button id="btnSubmit">✅ CHẤM BÀI VÀ GỬI KẾT QUẢ</button>
+    <button id="btnSend" disabled style="display:none">📤 GỬI LẠI KẾT QUẢ</button>
+  </div>
+
+  <div class="card" id="result">
+    <div>Kết quả của bạn</div>
+    <div class="score-big" id="scoreBig">0</div>
+    <div class="score-detail" id="scoreDetail"></div>
+    <div class="time-info" id="timeResult"></div>
+    <div class="review-section" id="reviewBox"></div>
+  </div>
+
+  <div class="foot">Bản quyền của GV: Nguyễn Thị Diệp - Trường THCS Tây Thái Ninh</div>
+</div>
+
+<div class="blur-overlay" id="blurOverlay">
+  <div class="big">🚫</div>
+  <div>BÀI LÀM ĐANG BỊ TẠM ẨN</div>
+  <div class="sub">Hệ thống phát hiện bạn vừa rời khỏi màn hình làm bài.<br>Hành vi này đã được ghi lại và báo cho giáo viên.<br>Hãy quay lại làm bài ngay!</div>
+</div>
+
+<div class="warn-modal" id="warnModal">
+  <div class="warn-box">
+    <h2>⚠️ CẢNH BÁO VI PHẠM</h2>
+    <p id="warnMsg">Bạn vừa rời khỏi màn hình làm bài.</p>
+    <div class="count" id="warnCount">Lần 1 / 3</div>
+    <p style="font-size:.85rem;color:#64748b">Vi phạm <b>lần thứ 3</b> hoặc rời màn hình quá <b>30 giây</b> sẽ bị <b>tự động nộp bài</b> ngay lập tức.</p>
+    <button id="warnBtn">ĐÃ HIỂU – QUAY LẠI BÀI LÀM</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== HÀM HIỂN THỊ ================== */
+function h(s){
+  if(!s) return "";
+  s = s.replace(/\{\((-?\d+)\s+(\d+)\/(\d+)\)\^(\d+)\}/g, (m,w,a,b,c)=>
+    `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span></span><span class="pow">${c}</span>`
+  );
+  s = s.replace(/\{\((-?\d+)\/(\d+)\)\^(\d+)\}/g, (m,a,b,c)=>
+    `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span><span class="pow">${c}</span>`
+  );
+  s = s.replace(/\{(-?\d+)\^(\d+)\}/g, (m,a,b)=>
+    `${a}<span class="pow">${b}</span>`
+  );
+  s = s.replace(/\{(-?\d+)\s+(\d+)\/(\d+)\}/g, (m,w,a,b)=>
+    `<span class="mixed"><span class="whole">${w}</span><span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span></span>`
+  );
+  s = s.replace(/\{(-?\d+)\/(\d+)\}/g, (m,a,b)=>
+    `<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`
+  );
+  return s;
+}
+
+const SUB_MAP = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9'};
+const SUP_MAP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+function subToNum(s){ return String(s).replace(/[₀-₉]/g, ch => SUB_MAP[ch] || ch); }
+function supToNum(s){ return String(s).replace(/[⁰-⁹]/g, ch => SUP_MAP[ch] || ch); }
+function flatFormula(s){
+  if(s === null || s === undefined) return "";
+  let t = String(s);
+  t = subToNum(t); t = supToNum(t);
+  t = t.replace(/\s+/g,"");
+  t = t.replace(/[–—−]/g,"-");
+  return t.toLowerCase();
+}
+
+/* ================== NGÂN HÀNG CÂU HỎI (THEO ĐỀ CƯƠNG CHỦ ĐỀ 8, 9) ================== */
+const MCQ = [
+  {q:"Công thức hóa học của rượu etylic là:",
+   a:"C₂H₅OH", opts:["CH₃OH","C₂H₅OH","C₂H₄","C₂H₆"]},
+  {q:"Rượu etylic thuộc loại hợp chất hữu cơ nào?",
+   a:"Alcohol", opts:["Andehit","Alcohol","Acid","Este"]},
+  {q:"Nhóm chức đặc trưng của rượu etylic là:",
+   a:"–OH", opts:["–COOH","–CHO","–OH","–NH₂"]},
+  {q:"Rượu etylic tan vô hạn trong nước do:",
+   a:"Có liên kết hiđro", opts:["Có liên kết ion","Có liên kết hiđro","Có nhóm –COOH","Có nhóm –CHO"]},
+  {q:"Tính chất vật lí của rượu etylic:",
+   a:"Lỏng, không màu, mùi đặc trưng", opts:["Chất khí","Lỏng, không màu, mùi đặc trưng","Rắn","Dầu nhờn"]},
+  {q:"Phản ứng cháy hoàn toàn của C₂H₅OH tạo ra:",
+   a:"CO₂ + H₂O", opts:["CO₂ + H₂O","CO + H₂O","C + H₂","CH₄"]},
+  {q:"Rượu etylic bị oxi hóa nhẹ tạo ra:",
+   a:"Axetandehit", opts:["Axit axetic","Axetandehit","Axeton","Este"]},
+  {q:"Khi oxi hóa mạnh rượu etylic thu được:",
+   a:"Axit axetic", opts:["Axit axetic","CO₂","C","CH₄"]},
+  {q:"Rượu etylic tác dụng với Na giải phóng:",
+   a:"H₂", opts:["O₂","H₂","CO₂","H₂O"]},
+  {q:"Rượu etylic được điều chế trong công nghiệp bằng:",
+   a:"Cộng nước vào etilen", opts:["Lên men tinh bột","Cộng nước vào etilen","Chưng cất dầu mỏ","Khử axit axetic"]},
+  {q:"Công thức hóa học của axit axetic là:",
+   a:"CH₃COOH", opts:["HCOOH","CH₃COOH","C₂H₅COOH","C₂H₄O₂"]},
+  {q:"Nhóm chức đặc trưng của axit axetic là:",
+   a:"–COOH", opts:["–OH","–COOH","–CHO","–NH₂"]},
+  {q:"Tính chất vật lí của axit axetic:",
+   a:"Lỏng, mùi hắc, tan tốt trong nước", opts:["Rắn, tan tốt trong nước","Lỏng, mùi hắc, tan tốt trong nước","Khí","Dầu"]},
+  {q:"Axit axetic làm quỳ tím chuyển sang:",
+   a:"Đỏ", opts:["Xanh","Đỏ","Không đổi","Mất màu"]},
+  {q:"Phản ứng CH₃COOH + NaOH tạo sản phẩm là:",
+   a:"CH₃COONa + H₂O", opts:["Na₂CO₃ + H₂O","CH₃COONa + H₂O","CH₄ + Na₂O","Không phản ứng"]},
+  {q:"Phản ứng của CH₃COOH với Zn thu được:",
+   a:"(CH₃COO)₂Zn + H₂", opts:["CH₃COONa","(CH₃COO)₂Zn + H₂","CH₃COOH + ZnO","Không phản ứng"]},
+  {q:"Khi đun CH₃COOH với C₂H₅OH (xúc tác H₂SO₄ đặc), sản phẩm là:",
+   a:"Etyl axetat", opts:["Etyl axetat","Axit fomic","Etylen","Glixerol"]},
+  {q:"Axit axetic có trong:",
+   a:"Giấm ăn", opts:["Rượu","Giấm ăn","Xăng","Dầu mỡ"]},
+  {q:"Axit axetic có thể điều chế bằng:",
+   a:"Oxi hóa rượu etylic", opts:["Oxi hóa rượu etylic","Lên men glucozơ","Cộng H₂O vào etilen","Trùng hợp etilen"]},
+  {q:"Axit axetic phản ứng được với:",
+   a:"Tất cả các đáp án trên", opts:["Kim loại","Oxit bazơ","Bazơ","Tất cả các đáp án trên"]},
+  {q:"Lipit chủ yếu là:",
+   a:"Este của glixerol và axit béo", opts:["Muối","Este của glixerol và axit béo","Ancol","Axit"]},
+  {q:"Chất béo là este của:",
+   a:"Glixerol và axit béo", opts:["Glucozơ","Glixerol và axit béo","Metanol","Etylen"]},
+  {q:"Dầu thực vật khác mỡ động vật ở chỗ:",
+   a:"Chứa nhiều liên kết đôi", opts:["Chứa nhiều liên kết đôi","Tan trong nước","Không tan trong dầu","Có nhóm –CHO"]},
+  {q:"Dầu thực vật chuyển thành mỡ khi:",
+   a:"Cộng H₂", opts:["Cộng H₂","Đun nóng","Oxi hóa","Lên men"]},
+  {q:"Phản ứng hiđro hóa dầu thực vật là:",
+   a:"Phản ứng cộng hiđro (H₂) vào liên kết đôi C=C trong phân tử chất béo không no.",
+   opts:["Phản ứng oxi hoá dầu thực vật bằng oxi không khí.",
+         "Phản ứng cộng hiđro (H₂) vào liên kết đôi C=C trong phân tử chất béo không no.",
+         "Phản ứng este hoá giữa axit béo và glixerol.",
+         "Phản ứng tách hiđro từ phân tử chất béo không no."]},
+  {q:"Phản ứng xà phòng hóa chất béo là phản ứng:",
+   a:"Thủy phân trong môi trường kiềm", opts:["Trùng hợp","Thủy phân trong môi trường kiềm","Oxi hóa","Cộng"]},
+  {q:"Sản phẩm của phản ứng xà phòng hóa là:",
+   a:"Xà phòng và glixerol", opts:["Xà phòng và glixerol","Rượu và axit","Este","Polime"]},
+  {q:"Chất béo nhẹ hơn nước vì:",
+   a:"Tỷ khối nhỏ hơn", opts:["Không tan trong nước","Tỷ khối nhỏ hơn","Là hợp chất hữu cơ","Cả B và C"]},
+  {q:"Tác hại của việc ăn quá nhiều chất béo no:",
+   a:"Tăng cholesterol", opts:["Tăng cholesterol","Giảm huyết áp","Tốt cho sức khỏe","Không ảnh hưởng"]},
+  {q:"Chất béo được ứng dụng làm:",
+   a:"Cả A, B, C", opts:["Xà phòng","Mỹ phẩm","Thực phẩm","Cả A, B, C"]},
+  {q:"Nhóm chức của glucozơ là:",
+   a:"–CHO", opts:["–COOH","–CHO","–OH","–NH₂"]},
+  {q:"Glucozơ có phản ứng tráng bạc vì có nhóm chức:",
+   a:"–CHO", opts:["–CHO","–OH","–COOH","–CH₂"]},
+  {q:"Phản ứng tráng bạc của glucozơ là phản ứng:",
+   a:"Oxi hóa", opts:["Oxi hóa","Khử","Trung hòa","Thế"]},
+  {q:"Glucozơ bị oxi hóa nhẹ tạo thành:",
+   a:"Axit gluconic", opts:["Axit gluconic","Axit axetic","Axit fomic","Axetandehit"]},
+  {q:"Phản ứng lên men rượu của glucozơ là: C₆H₁₂O₆ → ?",
+   a:"2C₂H₅OH + 2CO₂", opts:["2C₂H₅OH + 2CO₂","C₂H₄ + 2H₂O","6CO₂","C₂H₂ + H₂O"]},
+  {q:"Saccarozơ có công thức:",
+   a:"C₁₂H₂₂O₁₁", opts:["C₆H₁₂O₆","C₁₂H₂₂O₁₁","C₁₀H₂₀O₁₀","C₁₈H₃₂O₁₆"]},
+  {q:"Saccarozơ bị thủy phân thành:",
+   a:"Glucozơ và fructozơ", opts:["Glucozơ và fructozơ","2 Glucozơ","Axit fomic","Xenlulozơ"]},
+  {q:"Saccarozơ không phản ứng tráng bạc vì:",
+   a:"Không có nhóm –CHO", opts:["Không có nhóm –CHO","Không có nhóm –OH","Không có O","Là polime"]},
+  {q:"Ứng dụng của saccarozơ:",
+   a:"Tất cả đúng", opts:["Làm bánh kẹo","Làm thuốc","Làm nhiên liệu sinh học","Tất cả đúng"]},
+  {q:"Công thức chung của tinh bột và xenlulozơ là:",
+   a:"(C₆H₁₀O₅)ₙ", opts:["(C₆H₁₀O₅)ₙ","C₆H₁₂O₆","C₁₂H₂₂O₁₁","(CH₂O)ₙ"]},
+  {q:"Tinh bột bị thủy phân thu được:",
+   a:"Glucozơ", opts:["Glucozơ","Saccarozơ","Xenlulozơ","Polietilen"]},
+  {q:"Xenlulozơ tan trong nước không?",
+   a:"Không tan trong nước", opts:["Tan tốt trong nước lạnh","Tan trong nước nóng","Tan trong rượu etylic","Không tan trong nước"]},
+  {q:"Phản ứng chứng minh tinh bột:",
+   a:"Với dung dịch iot chuyển xanh tím.", opts:["Với dung dịch iot chuyển xanh tím.","Với NaOH chuyển sang màu xanh","Với HCl chuyển sang màu đỏ","Với H₂O chuyển sang màu xanh tím"]},
+  {q:"Xenlulozơ phản ứng với HNO₃ đặc tạo:",
+   a:"Xenlulozơ trinitrat", opts:["Xenlulozơ trinitrat","Glucozơ","Saccarozơ","Tinh bột"]},
+  {q:"Ứng dụng xenlulozơ:",
+   a:"Tất cả đúng", opts:["Làm giấy","Làm tơ nhân tạo","Làm phim","Tất cả đúng"]},
+  {q:"Tinh bột là dạng dự trữ năng lượng trong:",
+   a:"Thực vật", opts:["Thực vật","Động vật","Cả hai","Không có"]},
+  {q:"Xenlulozơ có trong:",
+   a:"Gỗ, sợi bông", opts:["Gỗ, sợi bông","Dầu","Kim loại","Đường"]},
+  {q:"Xenlulozơ và tinh bột đều thuộc loại:",
+   a:"Polime thiên nhiên", opts:["Polime thiên nhiên","Polime tổng hợp","Este","Alcohol"]},
+  {q:"Phản ứng thủy phân tinh bột cần:",
+   a:"Acid hoặc enzym xúc tác.", opts:["Acid hoặc enzym xúc tác.","Acid","Enzym","Không cần chất xúc tác"]},
+  {q:"Protein được tạo thành từ:",
+   a:"Axit amin", opts:["Axit amin","Glucozơ","Axit axetic","Lipit"]},
+  {q:"Protein bị thủy phân tạo:",
+   a:"Axit amin", opts:["Axit amin","Glucozơ","Fructozơ","Glicogen"]},
+  {q:"Khi đun nóng lòng trắng trứng bị đông là do:",
+   a:"Protein bị biến tính", opts:["Protein bị biến tính","Glucozơ kết tủa","Axit amin bay hơi","Lipit chảy ra"]},
+  {q:"Protein có vai trò:",
+   a:"Cả 3 đều đúng", opts:["Xây dựng tế bào","Vận chuyển O₂","Cung cấp năng lượng","Cả 3 đều đúng"]},
+  {q:"Thiếu protein dẫn đến:",
+   a:"Suy dinh dưỡng", opts:["Suy dinh dưỡng","Béo phì","Loãng xương","Cận thị"]},
+  {q:"Protein tan trong nước hay không?",
+   a:"Tan một phần rồi đông tụ khi đun", opts:["Không tan trong nước","Tan hoàn toàn trong nước","Tan một phần rồi đông tụ khi đun","Tan ít trong nước"]},
+  {q:"Axit amin liên kết với nhau tạo protein qua phản ứng:",
+   a:"Trùng ngưng", opts:["Trùng ngưng","Trùng hợp","Trao đổi","Thế"]},
+  {q:"Protein là polime thiên nhiên.",
+   a:"Đúng", opts:["Không đúng","Đúng","Không có đáp án phù hợp"]},
+  {q:"Protein có trong:",
+   a:"A, B, C đều đúng", opts:["Trứng, sữa, đậu nành","Thịt, cá, trứng","Rau, củ, quả","A, B, C đều đúng"]},
+  {q:"Protein bị biến tính do:",
+   a:"Nhiệt độ cao, acid, base", opts:["Nhiệt độ thấp, acid, base","Nhiệt độ cao, acid, base","Môi trường","A, B, C đều sai"]}
+];
+
+const TF = [
+  {q:"Rượu etylic là chất lỏng không màu, có mùi thơm nhẹ, tan vô hạn trong nước.", a:true},
+  {q:"Công thức phân tử của rượu etylic là C₂H₆.", a:false},
+  {q:"Rượu etylic có thể cháy trong không khí tạo CO₂ và H₂O.", a:true},
+  {q:"Rượu etylic có thể dùng làm nhiên liệu và dung môi.", a:true},
+  {q:"Uống nhiều rượu etylic giúp cơ thể khỏe mạnh hơn.", a:false},
+  {q:"Rượu etylic có thể được điều chế bằng phản ứng lên men glucozơ.", a:true},
+  {q:"Axit axetic là thành phần chính của giấm ăn.", a:true},
+  {q:"Axit axetic là một axit mạnh.", a:false},
+  {q:"Dung dịch axit axetic làm quỳ tím chuyển sang màu đỏ.", a:true},
+  {q:"Khi axit axetic tác dụng với natri hiđroxit thu được muối và nước.", a:true},
+  {q:"Muối tạo thành trong phản ứng giữa CH₃COOH với NaOH là natri axetat (CH₃COONa).", a:true},
+  {q:"Axit axetic có thể làm sủi bọt khí khi tác dụng với kim loại như Zn.", a:true},
+  {q:"Phản ứng giữa CH₃COOH và Zn không tạo khí H₂.", a:false},
+  {q:"Chất béo thuộc loại hợp chất vô cơ.", a:false},
+  {q:"Thành phần chính của chất béo gồm glixerol và axit béo.", a:true},
+  {q:"Phản ứng thủy phân chất béo tạo glixerol và axit béo.", a:true},
+  {q:"Chất béo rắn thường có nhiều liên kết đôi hơn chất béo lỏng.", a:false},
+  {q:"Quá trình hiđro hóa dầu thực vật tạo ra chất béo rắn.", a:true},
+  {q:"Chất béo cung cấp năng lượng cho cơ thể người.", a:true},
+  {q:"Ăn quá nhiều chất béo không gây ảnh hưởng gì đến sức khỏe.", a:false},
+  {q:"Glucozơ có công thức phân tử C₆H₁₂O₆.", a:true},
+  {q:"Saccarozơ là đường có trong mía, củ cải đường, hoa thốt nốt.", a:true},
+  {q:"Glucozơ và saccarozơ đều thuộc loại cacbohiđrat.", a:true},
+  {q:"Glucozơ không tan trong nước.", a:false},
+  {q:"Glucozơ có vị ngọt, có thể bị oxi hóa trong cơ thể để tạo năng lượng.", a:true},
+  {q:"Khi thủy phân saccarozơ trong môi trường axit thu được glucozơ và fructozơ.", a:true},
+  {q:"Đường saccarozơ bị phân hủy trong nước mà không cần chất xúc tác.", a:false},
+  {q:"Tinh bột và xenlulozơ đều là polisaccarit.", a:true},
+  {q:"Tinh bột tan tốt trong nước lạnh.", a:false},
+  {q:"Xenlulozơ không tan trong nước, cồn và ete.", a:true},
+  {q:"Tinh bột bị thủy phân thành glucozơ khi đun nóng với axit loãng.", a:true},
+  {q:"Xenlulozơ được dùng để sản xuất giấy, vải bông, tơ nhân tạo.", a:true},
+  {q:"Tinh bột là nguồn năng lượng chính cho cơ thể người.", a:true},
+  {q:"Xenlulozơ dễ bị cơ thể người tiêu hóa hấp thu.", a:false},
+  {q:"Protein là thành phần chính cấu tạo nên tế bào cơ thể.", a:true},
+  {q:"Protein bị đông tụ khi đun nóng hoặc tác dụng với axit mạnh.", a:true},
+  {q:"Thủy phân protein thu được các axit amin.", a:true},
+  {q:"Protein có trong thịt, trứng, sữa, đậu nành.", a:true},
+  {q:"Protein không có giá trị dinh dưỡng đối với con người.", a:false},
+  {q:"Thiếu protein có thể dẫn đến suy dinh dưỡng và chậm phát triển.", a:true}
+];
+
+const FILL = [
+  {q:"Công thức phân tử của rượu etylic là gì?", a:"C2H6O", hint:"Gợi ý: CTPT dạng C₂H₆O (hoặc C₂H₅OH)"},
+  {q:"Công thức phân tử của axit axetic là gì?", a:"C2H4O2", hint:"Gợi ý: CTPT dạng C₂H₄O₂ (CTCT: CH₃COOH)"},
+  {q:"Công thức chung của chất béo (trieste của glixerol và axit béo) là gì?", a:"(RCOO)3C3H5", hint:"Gợi ý: dạng (RCOO)₃C₃H₅"},
+  {q:"Công thức phân tử của glucozơ là gì?", a:"C6H12O6", hint:"Gợi ý: C₆H₁₂O₆"},
+  {q:"Công thức phân tử của saccarozơ là gì?", a:"C12H22O11", hint:"Gợi ý: C₁₂H₂₂O₁₁"},
+  {q:"Công thức chung của tinh bột và xenlulozơ là gì?", a:"(C6H10O5)n", hint:"Gợi ý: (C₆H₁₀O₅)ₙ"},
+  {q:"Công thức hóa học của glixerol là gì?", a:"C3H5(OH)3", hint:"Gợi ý: C₃H₅(OH)₃"},
+  {q:"Sản phẩm của phản ứng xà phòng hóa chất béo gồm glixerol và chất gì?", a:"xà phòng", hint:"Gợi ý: muối của axit béo"},
+  {q:"Khí nào được coi là nhiên liệu xanh thân thiện với môi trường?", a:"hydrogen", hint:"Gợi ý: tên khí bằng chữ"},
+  {q:"Chất dẻo thu được khi trùng hợp ethylene là gì?", a:"PE", hint:"Gợi ý: viết tắt tiếng Anh"},
+  {q:"Phản ứng đặc trưng của alkane là phản ứng gì?", a:"thế", hint:"Gợi ý: điền chữ"},
+  {q:"Phản ứng đặc trưng của alkene là phản ứng gì?", a:"cộng", hint:"Gợi ý: điền chữ"}
+];
+
+/* ================== CẤU HÌNH ================== */
+const SO_C1 = 12, SO_C2 = 8, SO_C3 = 6;
+const DIEM_C1 = 0.25, DIEM_C2 = 0.5, DIEM_C3 = 0.5;
+const SEND_URL = "https://script.google.com/macros/s/AKfycbxJW4tCz3iahlNsRaeKY8a9NZN8qX9QAJEnysnZNWJNebixxUfRizvqTFT860uKHf5i/exec";
+
+const MAX_VIOLATIONS = 3;
+const MAX_LEAVE_SECONDS = 30;
+const GRACE_SECONDS = 1;
+const EXAM_DURATION = 45 * 60;
+
+/* ================== TIỆN ÍCH ================== */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function pad2(n){ return String(n).padStart(2,'0'); }
+function fmt(sec){
+  sec = Math.max(0, Math.floor(sec));
+  const h = Math.floor(sec/3600);
+  const m = Math.floor((sec%3600)/60);
+  const s = sec%60;
+  return (h>0 ? pad2(h)+':' : '') + pad2(m)+':'+pad2(s);
+}
+function toast(msg, isWarn){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('warn', !!isWarn);
+  t.classList.add('show');
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+function norm(s){
+  if(s === null || s === undefined) return "";
+  let t = String(s).trim()
+    .replace(/\s+/g," ")
+    .replace(/,/g,".")
+    .replace(/−/g,"-")
+    .trim();
+  if(/^-?\d+\.\d+$/.test(t)){
+    const val = parseFloat(t);
+    if(Number.isInteger(val)) return String(val);
+    return String(val).replace(".", ",");
+  }
+  if(/^-?\d+$/.test(t)){
+    t = t.replace(/^(-?)0+(\d)/, "$1$2");
+    return t;
+  }
+  return t.toLowerCase();
+}
+
+function eqAns(a, b){
+  if(a === null || b === null) return false;
+  const fa = flatFormula(a);
+  const fb = flatFormula(b);
+  if(fa === fb) return true;
+  return norm(a) === norm(b);
+}
+
+/* ================== TRẠNG THÁI ================== */
+let state = {
+  p1:[], p2:[], p3:[],
+  graded:false,
+  sent:false,
+  diem:{c1:0,c2:0,c3:0,total:0},
+  startTime:0,
+  elapsedSeconds:0,
+  remainingSeconds: EXAM_DURATION,
+  timerId:null,
+  cauDung:"",
+  violations: 0,
+  violationLog: [],
+  leaveTime: 0,
+  leaveTimerId: null,
+  examStarted: false,
+  activeFillIndex: -1
+};
+
+/* ================== ĐỒNG HỒ ĐẾM NGƯỢC ================== */
+function startTimer(){
+  state.startTime = Date.now();
+  state.remainingSeconds = EXAM_DURATION;
+  updateTimerUI();
+  state.timerId = setInterval(()=>{
+    const elapsed = Math.floor((Date.now() - state.startTime)/1000);
+    state.elapsedSeconds = elapsed;
+    state.remainingSeconds = Math.max(0, EXAM_DURATION - elapsed);
+    updateTimerUI();
+    if(state.remainingSeconds <= 0 && !state.graded){
+      autoSubmit("Hết thời gian làm bài 45 phút");
+    }
+  }, 250);
+}
+function stopTimer(){
+  if(state.timerId){ clearInterval(state.timerId); state.timerId = null; }
+  if(state.startTime){
+    const elapsed = Math.floor((Date.now() - state.startTime)/1000);
+    state.elapsedSeconds = Math.min(elapsed, EXAM_DURATION);
+    state.remainingSeconds = Math.max(0, EXAM_DURATION - elapsed);
+  }
+  updateTimerUI();
+}
+function updateTimerUI(){
+  const el = document.getElementById('timerInfo');
+  el.textContent = fmt(state.remainingSeconds);
+  el.className = 'val ' + (state.remainingSeconds <= 300 ? 'danger' : state.remainingSeconds <= 600 ? 'warn' : '');
+}
+function updateViolationUI(){
+  const el = document.getElementById('violationInfo');
+  el.textContent = state.violations + " / " + MAX_VIOLATIONS;
+  el.className = 'val ' + (state.violations === 0 ? 'ok' : state.violations < MAX_VIOLATIONS ? 'warn' : 'danger');
+}
+
+/* ================== TẠO ĐỀ ================== */
+function buildQuiz(){
+  state.graded = false;
+  state.sent = false;
+  state.diem = {c1:0,c2:0,c3:0,total:0};
+
+  state.p1 = shuffle(MCQ).slice(0, SO_C1).map(it => ({
+    q: it.q, correct: it.a, opts: shuffle(it.opts)
+  }));
+  state.p2 = shuffle(TF).slice(0, SO_C2).map(it => ({
+    q: it.q, correct: it.a
+  }));
+  state.p3 = shuffle(FILL).slice(0, SO_C3).map(it => ({
+    q: it.q, correct: it.a, hint: it.hint || ""
+  }));
+}
+
+/* ================== BÀN PHÍM CÔNG THỨC ================== */
+const SUB_KEYS = [
+  {label:"₀", val:"₀"}, {label:"₁", val:"₁"}, {label:"₂", val:"₂"},
+  {label:"₃", val:"₃"}, {label:"₄", val:"₄"}, {label:"₅", val:"₅"},
+  {label:"₆", val:"₆"}, {label:"₇", val:"₇"}, {label:"₈", val:"₈"},
+  {label:"₉", val:"₉"}
+];
+const CHEM_KEYS = ["C","H","O","N","Cl","Br","Na","Ca","S","n","+","-","=","→"];
+
+function buildKeypad(){
+  const subRow1 = SUB_KEYS.slice(0,5).map(k =>
+    `<button type="button" class="kp-btn sub-btn" data-insert="${k.val}">${k.label}</button>`).join('');
+  const subRow2 = SUB_KEYS.slice(5,10).map(k =>
+    `<button type="button" class="kp-btn sub-btn" data-insert="${k.val}">${k.label}</button>`).join('');
+
+  return `
+    <div class="keypad">
+      <div class="kp-title">⌨️ Bàn phím công thức hóa học</div>
+      <div class="kp-row kp-row-4">${subRow1}</div>
+      <div class="kp-row kp-row-4">${subRow2}</div>
+      <div class="kp-row kp-row-4">
+        ${CHEM_KEYS.map(k =>
+          `<button type="button" class="kp-btn" data-insert="${k}">${k}</button>`).join('')}
+      </div>
+      <div class="kp-row kp-row-4">
+        <button type="button" class="kp-btn action-btn" data-action="space">␣ Trống</button>
+        <button type="button" class="kp-btn action-btn" data-action="clear">Xoá hết</button>
+        <button type="button" class="kp-btn del-btn" data-action="back">⌫ Xoá 1</button>
+        <button type="button" class="kp-btn action-btn" data-action="close">▼ Ẩn bàn phím</button>
+        <button type="button" class="kp-btn action-btn" data-action="open" style="grid-column:span 2">▲ Mở bàn phím</button>
+      </div>
+      <div class="kp-hint">💡 Bấm <b>ký hiệu</b> → bấm <b>chỉ số dưới</b> để tạo công thức. Hệ thống chấp nhận cả <b>C2H5OH</b> và <b>C₂H₅OH</b>.</div>
+    </div>`;
+}
+
+/* ================== HIỂN THỊ ================== */
+const LETTERS = ['A','B','C','D'];
+function render(){
+  document.getElementById('p1box').innerHTML = state.p1.map((q,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <div class="opts">
+        ${q.opts.map((o,j)=>`
+          <label class="opt" data-val="${o.replace(/"/g,'&quot;')}">
+            <input type="radio" name="p1_${i}" value="${o.replace(/"/g,'&quot;')}">
+            <span><b>${LETTERS[j]}.</b> ${h(o)}</span>
+          </label>`).join('')}
+      </div>
+    </div>`).join('');
+
+  document.getElementById('p2box').innerHTML = state.p2.map((q,i)=>`
+    <div class="q" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <div class="tf">
+        <label class="opt" data-val="true">
+          <input type="radio" name="p2_${i}" value="true"><span>ĐÚNG</span>
+        </label>
+        <label class="opt" data-val="false">
+          <input type="radio" name="p2_${i}" value="false"><span>SAI</span>
+        </label>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('p3box').innerHTML = state.p3.map((q,i)=>`
+    <div class="q fill" data-i="${i}">
+      <div class="qtext">Câu ${i+1}. ${h(q.q)}</div>
+      <input type="text" inputmode="text" id="p3_${i}" placeholder="Bấm vào đây rồi dùng bàn phím bên dưới..." autocomplete="off">
+      <div class="chem-preview empty" id="preview_${i}">Xem trước công thức...</div>
+      <div class="kp-hint" style="text-align:center">💡 ${q.hint || "Gõ công thức, bấm chỉ số dưới nếu cần"}</div>
+    </div>`).join('');
+
+  const kp = document.createElement('div');
+  kp.id = 'globalKeypad';
+  kp.innerHTML = buildKeypad();
+  kp.style.display = 'none';
+  const p3box = document.getElementById('p3box');
+  p3box.appendChild(kp);
+
+  bindFillEvents();
+
+  document.getElementById('result').classList.remove('show');
+  document.getElementById('reviewBox').innerHTML = '';
+  document.getElementById('btnSubmit').disabled = false;
+  document.getElementById('btnSubmit').textContent = "✅ CHẤM BÀI VÀ GỬI KẾT QUẢ";
+  document.getElementById('btnSend').style.display = 'none';
+}
+
+/* ================== SỰ KIỆN Ô ĐIỀN + BÀN PHÍM ================== */
+function bindFillEvents(){
+  const kp = document.getElementById('globalKeypad');
+
+  state.p3.forEach((q,i)=>{
+    const inp = document.getElementById('p3_'+i);
+    const prev = document.getElementById('preview_'+i);
+    if(!inp) return;
+
+    inp.addEventListener('focus', ()=>{
+      state.activeFillIndex = i;
+      kp.style.display = 'block';
+      const parent = inp.closest('.q');
+      parent.parentNode.insertBefore(kp, parent.nextSibling);
+      updatePreview(i);
+    });
+
+    inp.addEventListener('input', ()=> updatePreview(i));
+    inp.addEventListener('keyup', ()=> updatePreview(i));
+  });
+
+  kp.querySelectorAll('button[data-insert]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      insertToActive(btn.getAttribute('data-insert'));
+    });
+  });
+  kp.querySelectorAll('button[data-action]').forEach(btn=>{
+    btn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const act = btn.getAttribute('data-action');
+      if(act === 'back') backspaceActive();
+      else if(act === 'clear') clearActive();
+      else if(act === 'space') insertToActive(' ');
+      else if(act === 'close'){ kp.style.display = 'none'; }
+      else if(act === 'open'){ kp.style.display = 'block'; }
+    });
+  });
+}
+
+function insertToActive(txt){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end   = inp.selectionEnd   ?? inp.value.length;
+  inp.value = inp.value.slice(0,start) + txt + inp.value.slice(end);
+  const pos = start + txt.length;
+  inp.setSelectionRange(pos, pos);
+  inp.focus();
+  updatePreview(i);
+}
+function backspaceActive(){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  const start = inp.selectionStart ?? inp.value.length;
+  const end   = inp.selectionEnd   ?? inp.value.length;
+  if(start !== end){
+    inp.value = inp.value.slice(0,start) + inp.value.slice(end);
+    inp.setSelectionRange(start,start);
+  } else if(start > 0){
+    inp.value = inp.value.slice(0,start-1) + inp.value.slice(start);
+    inp.setSelectionRange(start-1,start-1);
+  }
+  inp.focus();
+  updatePreview(i);
+}
+function clearActive(){
+  const i = state.activeFillIndex;
+  if(i < 0) return;
+  const inp = document.getElementById('p3_'+i);
+  if(!inp || inp.disabled) return;
+  inp.value = "";
+  inp.focus();
+  updatePreview(i);
+}
+
+function updatePreview(i){
+  const inp = document.getElementById('p3_'+i);
+  const prev = document.getElementById('preview_'+i);
+  if(!inp || !prev) return;
+  const raw = inp.value.trim();
+  if(!raw){
+    prev.classList.add('empty');
+    prev.textContent = "Xem trước công thức...";
+    return;
+  }
+  prev.classList.remove('empty');
+  prev.innerHTML = prettyFormula(raw);
+}
+
+function prettyFormula(s){
+  let t = String(s);
+  t = subToNum(t);
+  t = supToNum(t);
+  t = t.replace(/([A-Za-z\)])(\d+)/g, (m,ch,num)=>{
+    const subs = num.split('').map(d => "₀₁₂₃₄₅₆₇₈₉"[+d]).join('');
+    return ch + subs;
+  });
+  return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ================== CHẤM BÀI ================== */
+function grade(autoSubmit, reason){
+  if(state.graded){ toast("Bạn đã nộp bài rồi!"); return; }
+
+  const name = document.getElementById('sName').value.trim();
+  const cls  = document.getElementById('sClass').value.trim();
+
+  if(!autoSubmit){
+    if(!name || !cls){
+      toast("Vui lòng nhập Họ tên và Lớp trước khi chấm bài!");
+      return;
+    }
+    if(!confirm("Bạn có chắc chắn muốn NỘP BÀI? Mỗi học sinh chỉ được làm 1 lần duy nhất.")) return;
+  } else {
+    toast("⚠️ TỰ ĐỘNG NỘP BÀI: " + reason, true);
+  }
+
+  stopTimer();
+  const timeThisAttempt = state.elapsedSeconds;
+
+  let d1 = 0, d2 = 0, d3 = 0;
+  const dung1 = [], dung2 = [], dung3 = [];
+  const reviewData = {p1:[], p2:[], p3:[]};
+
+  state.p1.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="p1_${i}"]:checked`);
+    const chosen = sel ? sel.value : null;
+    const ok = chosen !== null && eqAns(chosen, q.correct);
+    if(ok){ d1 += DIEM_C1; dung1.push("C" + (i+1)); }
+    reviewData.p1.push({q:q.q, chosen:chosen, correct:q.correct, ok:ok});
+  });
+
+  state.p2.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="p2_${i}"]:checked`);
+    const chosen = sel ? (sel.value === "true") : null;
+    const ok = chosen === q.correct;
+    if(ok){ d2 += DIEM_C2; dung2.push("C" + (i+1)); }
+    reviewData.p2.push({q:q.q, chosen:chosen, correct:q.correct, ok:ok});
+  });
+
+  state.p3.forEach((q,i)=>{
+    const inp = document.getElementById('p3_'+i);
+    const val = inp ? inp.value.trim() : "";
+    const ok = eqAns(val, q.correct);
+    if(ok){ d3 += DIEM_C3; dung3.push("C" + (i+1)); }
+    reviewData.p3.push({q:q.q, chosen:val, correct:q.correct, ok:ok});
+  });
+
+  const total = d1 + d2 + d3;
+  state.diem = {c1:d1, c2:d2, c3:d3, total:total};
+  state.graded = true;
+  state.elapsedSeconds = timeThisAttempt;
+
+  state.cauDung =
+    "P1[" + (dung1.length ? dung1.join(" ") : "không có") + "] " +
+    "P2[" + (dung2.length ? dung2.join(" ") : "không có") + "] " +
+    "P3[" + (dung3.length ? dung3.join(" ") : "không có") + "]";
+
+  document.querySelectorAll('#p1box input, #p2box input, #p3box input')
+    .forEach(inp => { inp.disabled = true; });
+  document.getElementById('sName').disabled = true;
+  document.getElementById('sClass').disabled = true;
+  document.getElementById('btnSubmit').disabled = true;
+  document.getElementById('btnSubmit').textContent = "🚫 ĐÃ NỘP BÀI";
+
+  document.getElementById('scoreBig').textContent =
+    (Math.round(total*100)/100).toFixed(2).replace(/\.00$/,'') + " / 10";
+  document.getElementById('scoreDetail').innerHTML = `
+    <div>Phần I: ${Math.round(d1*100)/100} / 3</div>
+    <div>Phần II: ${Math.round(d2*100)/100} / 4</div>
+    <div>Phần III: ${Math.round(d3*100)/100} / 3</div>`;
+
+  document.getElementById('timeResult').innerHTML =
+    `⏱️ Thời gian làm bài: <b>${fmt(timeThisAttempt)}</b> / 45:00`;
+
+  document.getElementById('reviewBox').innerHTML = renderReview(reviewData);
+
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'center'});
+
+  const kp = document.getElementById('globalKeypad');
+  if(kp) kp.style.display = 'none';
+
+  sendResult(reason || "");
+}
+
+/* ================== RENDER PHẦN KIỂM TRA ĐÁP ÁN ================== */
+function renderReview(data){
+  let html = '';
+
+  html += `<h2>📋 KIỂM TRA ĐÁP ÁN – PHẦN I (Trắc nghiệm)</h2>`;
+  data.p1.forEach((r,i)=>{
+    const badge = r.ok
+      ? `<span class="review-badge ok">✔ ĐÚNG</span>`
+      : `<span class="review-badge no">✘ SAI</span>`;
+    const chosenTxt = r.chosen !== null ? r.chosen : "(chưa chọn)";
+    const cls = r.ok ? 'correct' : 'wrong';
+    html += `
+      <div class="review-item ${cls}">
+        <div class="review-q">Câu ${i+1}. ${h(r.q)} ${badge}</div>
+        <div class="review-line">Bạn chọn: <span class="you ${r.ok?'ok':'no'}">${h(chosenTxt)}</span></div>
+        ${r.ok ? '' : `<div class="review-line">Đáp án đúng: <span class="ok">${h(r.correct)}</span></div>`}
+      </div>`;
+  });
+
+  html += `<h2>📋 KIỂM TRA ĐÁP ÁN – PHẦN II (Đúng / Sai)</h2>`;
+  data.p2.forEach((r,i)=>{
+    const badge = r.ok
+      ? `<span class="review-badge ok">✔ ĐÚNG</span>`
+      : `<span class="review-badge no">✘ SAI</span>`;
+    const chosenTxt = r.chosen === null ? "(chưa chọn)" : (r.chosen ? "ĐÚNG" : "SAI");
+    const correctTxt = r.correct ? "ĐÚNG" : "SAI";
+    const cls = r.ok ? 'correct' : 'wrong';
+    html += `
+      <div class="review-item ${cls}">
+        <div class="review-q">Câu ${i+1}. ${h(r.q)} ${badge}</div>
+        <div class="review-line">Bạn chọn: <span class="you ${r.ok?'ok':'no'}">${chosenTxt}</span></div>
+        ${r.ok ? '' : `<div class="review-line">Đáp án đúng: <span class="ok">${correctTxt}</span></div>`}
+      </div>`;
+  });
+
+  html += `<h2>📋 KIỂM TRA ĐÁP ÁN – PHẦN III (Điền từ)</h2>`;
+  data.p3.forEach((r,i)=>{
+    const badge = r.ok
+      ? `<span class="review-badge ok">✔ ĐÚNG</span>`
+      : `<span class="review-badge no">✘ SAI</span>`;
+    const chosenTxt = r.chosen ? r.chosen : "(chưa điền)";
+    const cls = r.ok ? 'correct' : 'wrong';
+    html += `
+      <div class="review-item ${cls}">
+        <div class="review-q">Câu ${i+1}. ${h(r.q)} ${badge}</div>
+        <div class="review-line">Bạn điền: <span class="you ${r.ok?'ok':'no'}">${h(chosenTxt)}</span></div>
+        ${r.ok ? '' : `<div class="review-line">Đáp án đúng: <span class="review-ans ok">${h(r.correct)}</span></div>`}
+      </div>`;
+  });
+
+  html += `<div class="review-sub">💡 Đáp án Phần III được chấp nhận không phân biệt chữ hoa/thường và có/không có chỉ số dưới.</div>`;
+
+  return html;
+}
+
+/* ================== GỬI KẾT QUẢ ================== */
+async function sendResult(reason){
+  if(!state.graded){ toast("Hãy chấm bài trước khi gửi kết quả!"); return; }
+  if(state.sent){ toast("Kết quả đã được gửi rồi!"); return; }
+
+  const name = document.getElementById('sName').value.trim() || "(chưa nhập)";
+  const cls  = document.getElementById('sClass').value.trim() || "(chưa nhập)";
+
+  const viPhamInfo = state.violations === 0
+    ? ""
+    : ` | VI PHẠM: ${state.violations} lần rời tab${reason ? " – " + reason : ""}`;
+
+  const data = {
+    hoTen: name,
+    lop: cls,
+    diem: Math.round(state.diem.total*100)/100,
+    cauDung: state.cauDung + viPhamInfo
+  };
+
+  const btnSend = document.getElementById('btnSend');
+  btnSend.disabled = true;
+
+  try{
+    await fetch(SEND_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(data)
+    });
+    state.sent = true;
+    toast("✅ Đã gửi kết quả thành công!");
+  }catch(e){
+    try{
+      const qs = new URLSearchParams(data).toString();
+      await fetch(SEND_URL + "?" + qs, {mode:'no-cors'});
+      state.sent = true;
+      toast("✅ Đã gửi kết quả thành công!");
+    }catch(err){
+      toast("❌ Gửi thất bại! Bấm nút GỬI LẠI để thử lại.");
+      btnSend.disabled = false;
+      btnSend.style.display = 'block';
+      btnSend.textContent = "📤 GỬI LẠI KẾT QUẢ";
+    }
+  }
+}
+
+/* =============================================================
+   CHỐNG GIAN LẬN
+   ============================================================= */
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('long-press', e => e.preventDefault());
+document.addEventListener('copy', e => e.preventDefault());
+document.addEventListener('cut', e => e.preventDefault());
+document.addEventListener('selectstart', e => {
+  if(e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA'){
+    e.preventDefault();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'PrintScreen' || e.keyCode === 44){
+    e.preventDefault();
+    flashBlur("Phím chụp màn hình đã bị vô hiệu hoá");
+  }
+  if(e.metaKey && e.shiftKey && ['3','4','5'].includes(e.key)) e.preventDefault();
+  if(e.ctrlKey && e.shiftKey && e.key === 'S') e.preventDefault();
+  if(e.key === 'F12') e.preventDefault();
+});
+
+document.addEventListener('keyup', function(e){
+  if(e.key === 'PrintScreen' || e.keyCode === 44){
+    navigator.clipboard && navigator.clipboard.writeText("").catch(()=>{});
+  }
+});
+
+function flashBlur(msg){
+  const body = document.body;
+  body.classList.add('blurred');
+  const ov = document.getElementById('blurOverlay');
+  ov.classList.add('show');
+  const sub = ov.querySelector('.sub');
+  if(sub) sub.innerHTML = msg + "<br>Hành vi này đã được ghi lại.";
+  setTimeout(()=>{
+    body.classList.remove('blurred');
+    ov.classList.remove('show');
+  }, 1500);
+}
+
+function handleLeave(){
+  if(!state.examStarted || state.graded) return;
+
+  state.leaveTime = Date.now();
+  state.violations += 1;
+  state.violationLog.push({
+    time: new Date().toLocaleTimeString('vi-VN'),
+    type: 'leave'
+  });
+  updateViolationUI();
+
+  document.body.classList.add('blurred');
+  document.getElementById('blurOverlay').classList.add('show');
+
+  if(state.violations >= MAX_VIOLATIONS){
+    autoSubmit("Đã rời màn hình đủ " + MAX_VIOLATIONS + " lần");
+    return;
+  }
+
+  if(state.leaveTimerId) clearTimeout(state.leaveTimerId);
+  state.leaveTimerId = setTimeout(()=>{
+    autoSubmit("Rời màn hình quá " + MAX_LEAVE_SECONDS + " giây");
+  }, MAX_LEAVE_SECONDS * 1000);
+}
+
+function handleReturn(){
+  if(!state.examStarted || state.graded) return;
+
+  const leftDur = state.leaveTime ? (Date.now() - state.leaveTime)/1000 : 0;
+
+  if(state.leaveTimerId){ clearTimeout(state.leaveTimerId); state.leaveTimerId = null; }
+
+  if(leftDur < GRACE_SECONDS && state.violations > 0){
+    state.violations -= 1;
+    state.violationLog.pop();
+    updateViolationUI();
+    document.body.classList.remove('blurred');
+    document.getElementById('blurOverlay').classList.remove('show');
+    return;
+  }
+
+  document.body.classList.remove('blurred');
+  document.getElementById('blurOverlay').classList.remove('show');
+  showWarnModal();
+}
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) handleLeave();
+  else handleReturn();
+});
+
+window.addEventListener('blur', function(){
+  setTimeout(()=>{
+    if(document.hidden || !document.hasFocus()){
+      if(!document.body.classList.contains('blurred')) handleLeave();
+    }
+  }, 100);
+});
+window.addEventListener('focus', function(){
+  if(document.body.classList.contains('blurred')){
+    handleReturn();
+  }
+});
+
+window.addEventListener('beforeunload', function(e){
+  if(state.examStarted && !state.graded){
+    e.preventDefault();
+    e.returnValue = "Bài làm sẽ bị mất. Bạn có chắc muốn rời đi?";
+    return e.returnValue;
+  }
+});
+
+function showWarnModal(){
+  const modal = document.getElementById('warnModal');
+  const countEl = document.getElementById('warnCount');
+  const msgEl = document.getElementById('warnMsg');
+
+  countEl.textContent = `Lần ${state.violations} / ${MAX_VIOLATIONS}`;
+  msgEl.textContent = "Bạn vừa rời khỏi màn hình làm bài. Hệ thống đã ghi nhận hành vi này.";
+
+  if(state.violations === MAX_VIOLATIONS - 1){
+    msgEl.textContent = "⚠️ CHÚ Ý: Bạn chỉ còn 1 lần nữa. Vi phạm tiếp theo sẽ bị tự động nộp bài!";
+  }
+
+  modal.classList.add('show');
+}
+
+document.getElementById('warnBtn').addEventListener('click', function(){
+  document.getElementById('warnModal').classList.remove('show');
+});
+
+function autoSubmit(reason){
+  if(state.graded) return;
+  if(state.leaveTimerId){ clearTimeout(state.leaveTimerId); state.leaveTimerId = null; }
+  document.body.classList.remove('blurred');
+  document.getElementById('blurOverlay').classList.remove('show');
+  document.getElementById('warnModal').classList.remove('show');
+  grade(true, reason);
+}
+
+/* ================== BẮT ĐẦU LÀM BÀI ================== */
+function startExam(){
+  document.getElementById('startOverlay').classList.add('hide');
+
+  const el = document.documentElement;
+  const reqFS = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+  if(reqFS){
+    reqFS.call(el).catch(()=>{});
+  }
+
+  if(screen.orientation && screen.orientation.lock){
+    screen.orientation.lock('portrait').catch(()=>{});
+  }
+
+  state.examStarted = true;
+  state.violations = 0;
+  state.violationLog = [];
+  updateViolationUI();
+
+  buildQuiz();
+  render();
+  startTimer();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('btnStart').addEventListener('click', startExam);
+document.getElementById('btnSubmit').addEventListener('click', () => grade(false));
+document.getElementById('btnSend').addEventListener('click', () => sendResult(""));
+</script>
+</body>
+</html>
